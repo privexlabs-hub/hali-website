@@ -15,7 +15,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "Hali — Know what was agreed. Agree what changes.",
+  title: "Hali | Know what was agreed. Agree what changes.",
   description,
   applicationName: "Hali",
   creator: "PrivexLabs Limited",

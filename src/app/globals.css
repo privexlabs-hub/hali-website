@@ -1,0 +1,20 @@
+/* Page-level rules from the design's <helmet> plus hover states that were inline `style-hover`. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--surface-page);color:var(--text-primary);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--text-link);text-underline-offset:3px}
+a:hover{color:var(--text-link-hover)}
+details>summary::-webkit-details-marker{display:none}
+details[open] summary .faq-plus{transform:rotate(45deg)}
+
+.nav-link{font:500 14px var(--font-sans);color:var(--text-secondary);text-decoration:none}
+.nav-link:hover{color:var(--text-primary)}
+.footer-link{color:var(--text-secondary)}
+.footer-link:hover{color:var(--text-primary)}
+.theme-toggle{background:transparent}
+.theme-toggle:hover{background:var(--action-ghost-bg-hover)}
+
+/* Link styled as a primary design-system Button (md), for navigation that must stay a real link. */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-control);background:var(--action-primary-bg);color:var(--action-primary-fg);font:500 14px/1.2 var(--font-sans);text-decoration:none;transition:background var(--duration-fast) var(--ease-standard)}
+.btn-primary:hover{background:var(--action-primary-bg-hover);color:var(--action-primary-fg)}
+.btn-primary:active{background:var(--action-primary-bg-pressed)}

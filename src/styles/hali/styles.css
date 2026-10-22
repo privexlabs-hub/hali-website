@@ -1,0 +1,8 @@
+/* Hali Design System entry point. Fonts load via next/font; the Lucide icon font is
+   imported from the lucide-static package in src/app/layout.tsx. */
+@import "./colors.css";
+@import "./themes.css";
+@import "./typography.css";
+@import "./spacing.css";
+@import "./layout.css";
+@import "./base.css";

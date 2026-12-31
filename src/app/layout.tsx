@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   applicationName: "Hali",
   creator: "PrivexLabs Limited",
   publisher: "PrivexLabs Limited",
+  other: {
+    "google-adsense-account": "ca-pub-2011703268181940",
+  },
   openGraph: { type: "website", siteName: "Hali", title: "Hali", description, url: "/" },
   twitter: { card: "summary_large_image", title: "Hali", description },
 };

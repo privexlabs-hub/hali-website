@@ -11,12 +11,15 @@ export function CookieConsent() {
   const consent = parseConsent(raw);
   const [reopened, setReopened] = useState(false);
   const [analytics, setAnalytics] = useState(false);
+  const [advertising, setAdvertising] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(
     () =>
       onOpenCookieSettings(() => {
-        setAnalytics(parseConsent(localStorage.getItem("hali_consent"))?.analytics ?? false);
+        const current = parseConsent(localStorage.getItem("hali_consent"));
+        setAnalytics(current?.analytics ?? false);
+        setAdvertising(current?.advertising ?? false);
         setReopened(true);
         requestAnimationFrame(() => ref.current?.focus());
       }),
@@ -26,8 +29,8 @@ export function CookieConsent() {
   const open = raw !== CONSENT_UNKNOWN && (!consent || reopened);
   if (!open) return null;
 
-  const save = (a: boolean) => {
-    saveConsent(a);
+  const save = (a: boolean, ads: boolean) => {
+    saveConsent({ analytics: a, advertising: ads });
     setReopened(false);
   };
 
@@ -43,7 +46,7 @@ export function CookieConsent() {
         right: "var(--gutter)",
         bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
         zIndex: 30,
-        maxWidth: 560,
+        maxWidth: 620,
         marginLeft: "auto",
         background: "var(--surface-card)",
         color: "var(--text-primary)",
@@ -57,21 +60,30 @@ export function CookieConsent() {
         outline: "none",
       }}
     >
-      <div style={{ font: "600 16px var(--font-sans)" }}>Cookies on Hali</div>
+      <div style={{ font: "600 16px var(--font-sans)" }}>Cookie choices</div>
       <p style={{ margin: 0, font: "var(--type-body)", color: "var(--text-secondary)" }}>
-        Hali uses strictly necessary cookies to run this site. With your permission it would also use privacy-friendly
-        analytics to improve it. No advertising cookies. <NextLink href="/legal/cookies">Cookie Policy</NextLink>
+        GetHali uses strictly necessary cookies to run this site. With your permission, we may also use analytics
+        cookies and advertising cookies, including Google AdSense cookies, to measure usage and show ads. Third-party
+        vendors, including Google, may use cookies or similar identifiers. You can accept, reject, or save your choices.
+        See our <NextLink href="/cookie-policy">Cookie Policy</NextLink> and{" "}
+        <NextLink href="/privacy-policy">Privacy Policy</NextLink>.
       </p>
       <Switch
         label="Analytics"
-        description="Aggregate usage of the marketing site"
+        description="Helps us understand how the site is used"
         checked={analytics}
         onChange={setAnalytics}
       />
+      <Switch
+        label="Advertising (Google AdSense)"
+        description="Allows advertising cookies used to show and measure ads"
+        checked={advertising}
+        onChange={setAdvertising}
+      />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
-        <Button onClick={() => save(false)}>Reject non-essential</Button>
-        <Button onClick={() => save(analytics)}>Save choices</Button>
-        <Button variant="primary" onClick={() => save(true)}>
+        <Button onClick={() => save(false, false)}>Reject non-essential</Button>
+        <Button onClick={() => save(analytics, advertising)}>Save choices</Button>
+        <Button variant="primary" onClick={() => save(true, true)}>
           Accept all
         </Button>
       </div>

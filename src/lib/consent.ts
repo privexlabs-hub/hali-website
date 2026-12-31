@@ -2,8 +2,14 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Cookie consent record, as described in the Cookie Policy ("hali_consent", 12 months). */
-export type Consent = { analytics: boolean; at: string; version: 1 };
+/** Cookie consent record ("hali_consent", 12 months). */
+export type Consent = {
+  necessary: true;
+  analytics: boolean;
+  advertising: boolean;
+  at: string;
+  version: 2;
+};
 
 const KEY = "hali_consent";
 const CHANGE_EVENT = "hali-consent-change";
@@ -32,7 +38,14 @@ export function parseConsent(raw: string | null): Consent | null {
   if (!raw || raw === CONSENT_UNKNOWN) return null;
   try {
     const v = JSON.parse(raw);
-    return typeof v?.analytics === "boolean" ? v : null;
+    if (v?.version === 2 && typeof v?.analytics === "boolean" && typeof v?.advertising === "boolean") {
+      return v as Consent;
+    }
+    // migrate v1 (analytics-only) to v2; advertising defaults to off until re-confirmed
+    if (v?.version === 1 && typeof v?.analytics === "boolean") {
+      return { necessary: true, analytics: v.analytics, advertising: false, at: v.at || new Date().toISOString(), version: 2 };
+    }
+    return null;
   } catch {
     return null;
   }
@@ -43,8 +56,8 @@ export function useStoredConsent(): string | null {
   return useSyncExternalStore(subscribe, read, () => CONSENT_UNKNOWN);
 }
 
-export function saveConsent(analytics: boolean) {
-  const v: Consent = { analytics, at: new Date().toISOString(), version: 1 };
+export function saveConsent(choices: { analytics: boolean; advertising: boolean }) {
+  const v: Consent = { necessary: true, ...choices, at: new Date().toISOString(), version: 2 };
   try {
     localStorage.setItem(KEY, JSON.stringify(v));
   } catch {}
@@ -54,6 +67,11 @@ export function saveConsent(analytics: boolean) {
 /** True only after an explicit opt-in. Gate any analytics script on this. */
 export function hasAnalyticsConsent() {
   return parseConsent(read())?.analytics === true;
+}
+
+/** True only after an explicit opt-in. Gate any advertising script on this. */
+export function hasAdvertisingConsent() {
+  return parseConsent(read())?.advertising === true;
 }
 
 export function openCookieSettings() {

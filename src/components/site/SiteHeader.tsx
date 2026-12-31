@@ -2,16 +2,14 @@
 
 import NextLink from "next/link";
 import { useState } from "react";
-import { Button, Logo } from "@/components/hali";
-import { scrollToId } from "@/lib/site-config";
+import { Logo } from "@/components/hali";
 import { useTheme } from "./useTheme";
 
 const NAV = [
-  { href: "#how", label: "How it works" },
-  { href: "#clients", label: "For clients" },
-  { href: "#trust", label: "Trust" },
-  { href: "#tools", label: "Tools" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/prompts", label: "Prompts" },
+  { href: "/categories", label: "Categories" },
+  { href: "/search", label: "Search" },
+  { href: "/about", label: "About" },
 ];
 
 const mobileLink = {
@@ -23,16 +21,12 @@ const mobileLink = {
   textDecoration: "none",
 } as const;
 
-export function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
+export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = theme === "dark";
   const themeLabel = isDark ? "Switch to light mode" : "Switch to dark mode";
   const closeMenu = () => setMenuOpen(false);
-  const goPilot = () => {
-    closeMenu();
-    scrollToId("pilot");
-  };
 
   return (
     <header
@@ -49,14 +43,15 @@ export function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
           gap: 20,
         }}
       >
-        <a href="#top" aria-label="Hali home" style={{ display: "flex" }}>
+        <NextLink href="/" aria-label="GetHali home" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <Logo height={26} />
-        </a>
+          <span style={{ font: "600 14px var(--font-sans)", color: "var(--text-secondary)", letterSpacing: ".01em" }}>GetHali</span>
+        </NextLink>
         <nav aria-label="Main" className="h-hide-sm-down" style={{ display: "flex", gap: 22, marginLeft: 12 }}>
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="nav-link">
+            <NextLink key={n.href} href={n.href} className="nav-link">
               {n.label}
-            </a>
+            </NextLink>
           ))}
         </nav>
         <span style={{ flex: 1 }} />
@@ -79,20 +74,12 @@ export function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
             fontSize: 18,
           }}
         >
-          {/* Theme is unknown until hydration; render the icon only once it's known. */}
           {theme && <i className={isDark ? "icon-sun" : "icon-moon"} aria-hidden="true" />}
         </button>
-        <NextLink
-          href="/sign-in"
-          className="h-hide-xs"
-          style={{ font: "500 14px var(--font-sans)", color: "var(--text-primary)", textDecoration: "none" }}
-        >
-          Sign in
-        </NextLink>
         <span className="h-hide-xs">
-          <Button variant="primary" onClick={goPilot}>
-            {ctaLabel}
-          </Button>
+          <NextLink href="/prompts" className="btn-primary">
+            Browse prompts
+          </NextLink>
         </span>
         <button
           type="button"
@@ -126,17 +113,14 @@ export function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
           }}
         >
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={closeMenu} style={mobileLink}>
+            <NextLink key={n.href} href={n.href} onClick={closeMenu} style={mobileLink}>
               {n.label}
-            </a>
+            </NextLink>
           ))}
-          <NextLink href="/sign-in" style={mobileLink}>
-            Sign in
-          </NextLink>
           <div style={{ paddingTop: 8 }}>
-            <Button variant="primary" size="lg" fullWidth onClick={goPilot}>
-              {ctaLabel}
-            </Button>
+            <NextLink href="/prompts" className="btn-primary" style={{ width: "100%" }} onClick={closeMenu}>
+              Browse prompts
+            </NextLink>
           </div>
         </nav>
       )}

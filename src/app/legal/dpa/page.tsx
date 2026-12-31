@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { DraftNotice } from "../DraftNotice";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Data Processing Agreement — Hali",
   description: "Terms on which Hali processes personal data for agencies, under the NDPA 2023.",
 };

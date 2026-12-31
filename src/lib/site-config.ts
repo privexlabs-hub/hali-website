@@ -1,11 +1,15 @@
-// Site settings. `defaultTheme` and `ctaLabel` are the editable props from the Claude Design file.
+// Site settings.
 export const siteConfig = {
+  name: "GetHali",
   /** Canonical origin, used for metadata, the sitemap and social cards. */
   url: "https://gethali.xyz",
   /** Theme used when the visitor hasn't chosen one: "system" follows prefers-color-scheme. */
   defaultTheme: "system" as "system" | "light" | "dark",
-  /** One of: "Join the pilot" · "Request early access" · "Book a walkthrough". */
-  ctaLabel: "Join the pilot",
+  title: "GetHali | AI prompt library for better results",
+  description:
+    "GetHali is a curated AI prompt library with practical prompts, examples, and customization tips for ChatGPT, Claude, Gemini, Midjourney, and more.",
+  contactEmail: "tryhalihq@gmail.com",
+  owner: "PrivexLabs Limited",
 };
 
 export const THEME_STORAGE_KEY = "hali_mk_theme";

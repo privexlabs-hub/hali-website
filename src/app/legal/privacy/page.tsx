@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { DraftNotice } from "../DraftNotice";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Privacy Policy — Hali",
   description: "How Hali collects, uses and protects personal data under the Nigeria Data Protection Act 2023.",
 };

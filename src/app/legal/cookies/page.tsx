@@ -4,6 +4,7 @@ import { CookieSettingsButton } from "@/components/site/CookieConsent";
 import { DraftNotice } from "../DraftNotice";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Cookie Policy — Hali",
   description: "The cookies Hali uses and how to control them.",
 };

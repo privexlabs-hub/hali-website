@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { DraftNotice } from "../DraftNotice";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Terms of Use — Hali",
   description: "The agreement between Hali and the agencies and people who use it.",
 };
